@@ -1,26 +1,981 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+
+/* Maxeville Font Family */
+@font-face {
+  font-family: "Maxeville";
+  src: url("/fonts/Maxeville-Regular.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Maxeville";
+  src: url("/fonts/Maxeville-Bold.ttf") format("truetype");
+  font-weight: bold;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Maxeville";
+  src: url("/fonts/Maxeville-RegularItalic.ttf") format("truetype");
+  font-weight: normal;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Maxeville";
+  src: url("/fonts/Maxeville-BoldItalic.ttf") format("truetype");
+  font-weight: bold;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Maxeville";
+  src: url("/fonts/Maxeville-Tekst.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Maxeville";
+  src: url("/fonts/Maxeville-TekstItalic.ttf") format("truetype");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+/* Updated to use Maxeville font instead of Geist */
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --font-family: "Maxeville", -apple-system, BlinkMacSystemFont, "Segoe UI",
+    Roboto, "Helvetica Neue", Arial, sans-serif;
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+  --primary: oklch(0.205 0 0);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.97 0 0);
+  --secondary-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.556 0 0);
+  --accent: oklch(0.97 0 0);
+  --accent-foreground: oklch(0.205 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.577 0.245 27.325);
+  --border: oklch(0.922 0 0);
+  --input: oklch(0.922 0 0);
+  --ring: oklch(0.708 0 0);
+  --chart-1: oklch(0.646 0.222 41.116);
+  --chart-2: oklch(0.6 0.118 184.704);
+  --chart-3: oklch(0.398 0.07 227.392);
+  --chart-4: oklch(0.828 0.189 84.429);
+  --chart-5: oklch(0.769 0.188 70.08);
+  --radius: 0.625rem;
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-primary: oklch(0.205 0 0);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.97 0 0);
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: oklch(0.708 0 0);
+}
+
+.dark {
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.145 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.145 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.985 0 0);
+  --primary-foreground: oklch(0.205 0 0);
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.396 0.141 25.723);
+  --destructive-foreground: oklch(0.637 0.237 25.331);
+  --border: oklch(0.269 0 0);
+  --input: oklch(0.269 0 0);
+  --ring: oklch(0.439 0 0);
+  --chart-1: oklch(0.488 0.243 264.376);
+  --chart-2: oklch(0.696 0.17 162.48);
+  --chart-3: oklch(0.769 0.188 70.08);
+  --chart-4: oklch(0.627 0.265 303.9);
+  --chart-5: oklch(0.645 0.246 16.439);
+  --sidebar: oklch(0.205 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(0.269 0 0);
+  --sidebar-ring: oklch(0.439 0 0);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-family);
+    font-weight: 400; /* Default to regular weight */
+    background-color: #141007;
+    overflow-x: hidden;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Smooth scrolling and better text rendering */
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: #141007;
+  overflow-x: hidden;
+}
+
+/* Video background styles */
+.hero-video {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -1;
+}
+
+/* Ensure video covers the entire hero section */
+.hero-video-container {
+  position: relative;
+  overflow: hidden;
+}
+
+/* Navigation buttons cursor */
+.nav-button {
+  cursor: pointer;
+}
+
+/* All buttons should have pointer cursor */
+button {
+  cursor: pointer;
+}
+
+/* Testimonials carousel animation */
+@keyframes scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(calc(-350px * 3 - 2rem * 3));
+  }
+}
+
+.animate-scroll {
+  animation: scroll 30s linear infinite;
+}
+
+/* Pause animation on hover */
+.animate-scroll:hover {
+  animation-play-state: paused;
+}
+
+/* Enhanced animations for 2025 style */
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+@keyframes glow {
+  0%,
+  100% {
+    box-shadow: 0 0 20px rgba(235, 184, 43, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 40px rgba(235, 184, 43, 0.6);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+@keyframes slideInFromBottom {
+  0% {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes slideInFromLeft {
+  0% {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes slideInFromRight {
+  0% {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes scaleIn {
+  0% {
+    transform: scale(0.8);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* Animation utility classes */
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.animate-glow {
+  animation: glow 2s ease-in-out infinite;
+}
+
+.animate-shimmer {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(235, 184, 43, 0.2),
+    transparent
+  );
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite;
+}
+
+.animate-slide-in-bottom {
+  animation: slideInFromBottom 0.8s ease-out forwards;
+}
+
+.animate-slide-in-left {
+  animation: slideInFromLeft 0.8s ease-out forwards;
+}
+
+.animate-slide-in-right {
+  animation: slideInFromRight 0.8s ease-out forwards;
+}
+
+.animate-scale-in {
+  animation: scaleIn 0.8s ease-out forwards;
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Enhanced transitions */
+* {
+  transition-property: color, background-color, border-color,
+    text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter,
+    backdrop-filter;
+  transition-timing-function: cubic-bezier(0.4, 0, 0, 1);
+  transition-duration: 300ms;
+}
+
+/* Hover effects */
+.hover-lift {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.hover-lift:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+}
+
+.hover-scale {
+  transition: transform 0.3s ease;
+}
+
+.hover-scale:hover {
+  transform: scale(1.05);
+}
+
+/* Mobile-first responsive design with improved UX/UI */
+@media (max-width: 768px) {
+  /* Better spacing and breathing room */
+  .container,
+  .px-4,
+  .px-6,
+  .px-8 {
+    padding-left: 1.5rem !important;
+    padding-right: 1.5rem !important;
+  }
+
+  /* Improved section spacing */
+  section,
+  .py-16,
+  .py-20,
+  .py-24 {
+    padding-top: 3rem !important;
+    padding-bottom: 3rem !important;
+  }
+
+  /* Better grid gaps */
+  .grid {
+    gap: 1.5rem !important;
+  }
+
+  /* Improved card spacing */
+  .p-6,
+  .p-8 {
+    padding: 1.5rem !important;
+  }
+
+  /* Better button sizing for mobile */
+  button,
+  .btn,
+  .button {
+    min-height: 48px !important;
+    min-width: 48px !important;
+    padding: 0.75rem 1.5rem !important;
+  }
+
+  /* Improved touch targets */
+  a,
+  .link {
+    min-height: 44px !important;
+    min-width: 44px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+
+  /* Better form elements */
+  input,
+  textarea,
+  select {
+    min-height: 48px !important;
+    padding: 0.75rem 1rem !important;
+  }
+
+  /* Improved navigation spacing */
+  nav,
+  .nav {
+    padding: 1rem 1.5rem !important;
+  }
+
+  /* Better hero section spacing */
+  .hero-section,
+  .min-h-screen {
+    padding-top: 2rem !important;
+    padding-bottom: 2rem !important;
+  }
+
+  /* Improved text readability */
+  h1,
+  h2,
+  h3 {
+    line-height: 1.2 !important;
+    margin-bottom: 1rem !important;
+  }
+
+  p {
+    line-height: 1.6 !important;
+    margin-bottom: 1.5rem !important;
+  }
+
+  /* Better image spacing */
+  img {
+    margin: 1rem 0 !important;
+  }
+
+  /* Improved list spacing */
+  ul,
+  ol {
+    padding-left: 1.5rem !important;
+    margin: 1.5rem 0 !important;
+  }
+
+  li {
+    margin-bottom: 0.75rem !important;
+  }
+}
+
+/* Tablet optimizations */
+@media (min-width: 769px) and (max-width: 1024px) {
+  /* Medium screen spacing */
+  .container,
+  .px-4,
+  .px-6,
+  .px-8 {
+    padding-left: 2rem !important;
+    padding-right: 2rem !important;
+  }
+
+  /* Balanced section spacing */
+  section,
+  .py-16,
+  .py-20,
+  .py-24 {
+    padding-top: 4rem !important;
+    padding-bottom: 4rem !important;
+  }
+
+  /* Optimized grid layout */
+  .grid {
+    gap: 2rem !important;
+  }
+
+  /* Better card proportions */
+  .p-6,
+  .p-8 {
+    padding: 2rem !important;
+  }
+}
+
+/* Desktop enhancements */
+@media (min-width: 1025px) {
+  /* Generous spacing for large screens */
+  .container,
+  .px-4,
+  .px-6,
+  .px-8 {
+    padding-left: 2.5rem !important;
+    padding-right: 2.5rem !important;
+  }
+
+  /* Enhanced section spacing */
+  section,
+  .py-16,
+  .py-20,
+  .py-24 {
+    padding-top: 5rem !important;
+    padding-bottom: 5rem !important;
+  }
+
+  /* Premium grid spacing */
+  .grid {
+    gap: 2.5rem !important;
+  }
+
+  /* Enhanced card spacing */
+  .p-6,
+  .p-8 {
+    padding: 2.5rem !important;
+  }
+}
+
+/* Universal improvements for all screen sizes */
+/* Better focus states for accessibility */
+/* Remove focus outlines */
+button:focus,
+a:focus,
+input:focus,
+textarea:focus,
+select:focus {
+  outline: none !important;
+}
+
+/* Remove focus ring for buttons and links */
+button:focus-visible,
+a:focus-visible {
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+/* Remove focus for menu items specifically */
+.menu:focus,
+.nav:focus,
+[role="menu"]:focus {
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+/* Remove all focus and active states */
+*:focus {
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+*:focus-visible {
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+*:active {
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+/* Remove button and link focus completely */
+button,
+a,
+input,
+textarea,
+select {
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+/* Remove focus ring for all interactive elements */
+button:focus,
+a:focus,
+input:focus,
+textarea:focus,
+select:focus,
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: none !important;
+  box-shadow: none !important;
+  ring: none !important;
+  ring-offset: 0 !important;
+}
+
+/* Remove all hover scale effects globally */
+*:hover {
+  transform: none !important;
+}
+
+/* Remove specific hover scale classes */
+.hover\:scale-105:hover,
+.hover\:scale-110:hover,
+.hover\:scale-125:hover,
+.hover\:scale-150:hover,
+.hover\:scale-200:hover,
+.group-hover\:scale-105:hover,
+.group-hover\:scale-110:hover,
+.group-hover\:scale-125:hover {
+  transform: none !important;
+}
+
+/* Remove hover scale from buttons and cards */
+button:hover,
+.btn:hover,
+.button:hover,
+.card:hover,
+.bg-white.rounded-lg:hover {
+  transform: none !important;
+}
+
+/* Remove hover scale from images and logos */
+img:hover,
+.logo:hover,
+.group:hover img {
+  transform: none !important;
+}
+
+/* Remove hover scale from navigation */
+nav a:hover,
+.nav a:hover,
+.menu a:hover {
+  transform: none !important;
+}
+
+/* Remove hover scale from all interactive elements */
+a:hover,
+.link:hover,
+.interactive:hover {
+  transform: none !important;
+}
+
+/* Improved scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px !important;
+}
+
+::-webkit-scrollbar-track {
+  background: #141007 !important;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #ebb82b !important;
+  border-radius: 4px !important;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #ffeebf !important;
+}
+
+/* Better selection styling */
+::selection {
+  background: #ebb82b !important;
+  color: #141007 !important;
+}
+
+/* Improved loading states */
+.loading,
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    #141007 25%,
+    #1a1a1a 50%,
+    #141007 75%
+  ) !important;
+  background-size: 200% 100% !important;
+  animation: loading 1.5s infinite !important;
+}
+
+@keyframes loading {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+/* Better mobile navigation */
+@media (max-width: 768px) {
+  /* Improved mobile menu */
+  .mobile-menu,
+  .nav-menu {
+    padding: 2rem 1.5rem !important;
+    gap: 1.5rem !important;
+  }
+
+  /* Better mobile buttons */
+  .mobile-btn,
+  .hamburger {
+    padding: 0.75rem !important;
+    min-width: 48px !important;
+    min-height: 48px !important;
+  }
+
+  /* Improved mobile forms */
+  .mobile-form {
+    gap: 1.5rem !important;
+    padding: 1.5rem !important;
+  }
+
+  /* Better mobile cards */
+  .mobile-card {
+    margin: 1rem 0 !important;
+    padding: 1.5rem !important;
+  }
+
+  /* Mobile image slider fixes */
+  .relative.rounded-lg.overflow-hidden {
+    margin: 0 -1rem !important;
+    border-radius: 0 !important;
+  }
+
+  /* Mobile image container height */
+  .relative.w-full.h-\[400px\] {
+    height: 280px !important;
+  }
+
+  /* Mobile navigation arrows */
+  .absolute.left-2.top-1\/2.-translate-y-1\/2,
+  .absolute.right-2.top-1\/2.-translate-y-1\/2 {
+    width: 40px !important;
+    height: 40px !important;
+    left: 8px !important;
+    right: 8px !important;
+  }
+
+  /* Mobile navigation arrows - new design */
+  .absolute.left-3.top-1\/2.-translate-y-1\/2,
+  .absolute.right-3.top-1\/2.-translate-y-1\/2 {
+    width: 36px !important;
+    height: 36px !important;
+    left: 12px !important;
+    right: 12px !important;
+  }
+
+  /* Mobile arrow icons */
+  .w-4.h-4.md\:w-5.md\:h-5 {
+    width: 16px !important;
+    height: 16px !important;
+  }
+
+  /* Mobile arrow icons - new design */
+  .w-5.h-5 {
+    width: 18px !important;
+    height: 18px !important;
+  }
+
+  /* Mobile image indicators */
+  .absolute.bottom-4.left-1\/2.transform.-translate-x-1\/2 {
+    bottom: 12px !important;
+  }
+
+  /* Mobile image counter */
+  .absolute.bottom-3.right-3 {
+    bottom: 12px !important;
+    right: 12px !important;
+    padding: 6px 10px !important;
+  }
+
+  /* Mobile image counter text */
+  .text-white.text-sm.font-medium {
+    font-size: 0.75rem !important;
+  }
+
+  /* Mobile dots size */
+  .w-1\.5.h-1\.5.md\:w-2.md\:h-2 {
+    width: 8px !important;
+    height: 8px !important;
+  }
+
+  /* Mobile grid improvements */
+  .grid.lg\:grid-cols-2 {
+    grid-template-columns: 1fr !important;
+    gap: 2rem !important;
+  }
+
+  /* Mobile text sizing */
+  .text-5xl {
+    font-size: 2.5rem !important;
+    line-height: 1.1 !important;
+  }
+
+  /* Mobile button improvements */
+  button.bg-\[#ebb82b\],
+  button.border.border-white\/30 {
+    width: 100% !important;
+    justify-content: center !important;
+    padding: 1rem 1.5rem !important;
+    font-size: 1rem !important;
+  }
+
+  /* Mobile spacing improvements */
+  .py-20 {
+    padding-top: 3rem !important;
+    padding-bottom: 3rem !important;
+  }
+
+  .mb-12 {
+    margin-bottom: 2rem !important;
+  }
+
+  .mb-8 {
+    margin-bottom: 1.5rem !important;
+  }
+
+  .mb-6 {
+    margin-bottom: 1rem !important;
+  }
+
+  /* Mobile features grid */
+  .grid.grid-cols-2.gap-6 {
+    grid-template-columns: 1fr !important;
+    gap: 1rem !important;
+  }
+
+  /* Mobile image slider touch improvements */
+  .relative.rounded-lg.overflow-hidden {
+    touch-action: pan-y pinch-zoom !important;
+  }
+
+  /* Mobile button touch targets */
+  button[onclick*="setCurrentHusnesImage"],
+  button[onclick*="setCurrentKjokkelvikImage"] {
+    min-width: 44px !important;
+    min-height: 44px !important;
+    z-index: 20 !important;
+  }
+
+  /* Mobile image indicators touch */
+  .absolute.bottom-4.left-1\/2.transform.-translate-x-1\/2 button {
+    min-width: 32px !important;
+    min-height: 32px !important;
+    padding: 8px !important;
+  }
+
+  /* Mobile card optimizations */
+  @media (max-width: 768px) {
+    /* Smaller cards on mobile */
+    .bg-white.rounded-lg.p-6 {
+      padding: 1rem !important;
+      margin: 0.5rem 0 !important;
+    }
+
+    /* Mobile card general styling */
+    .bg-white.rounded-lg {
+      padding: 1rem !important;
+      margin: 0.5rem 0 !important;
+    }
+
+    /* Mobile side padding for better breathing room */
+    .px-4,
+    .px-6,
+    .px-8 {
+      padding-left: 2rem !important;
+      padding-right: 2rem !important;
+    }
+
+    /* Mobile container padding */
+    .max-w-4xl.mx-auto,
+    .max-w-6xl.mx-auto,
+    .max-w-7xl.mx-auto {
+      padding-left: 1.5rem !important;
+      padding-right: 1.5rem !important;
+    }
+
+    /* Mobile booking process cards */
+    .grid.md\:grid-cols-3.gap-8 {
+      gap: 1rem !important;
+    }
+
+    /* Mobile card content spacing */
+    .mb-4.flex.justify-center {
+      margin-bottom: 0.75rem !important;
+    }
+
+    /* Mobile card icons */
+    .w-14.h-14 {
+      width: 40px !important;
+      height: 40px !important;
+    }
+
+    /* Mobile card icons alternative */
+    .w-12.h-12,
+    .w-16.h-16 {
+      width: 40px !important;
+      height: 40px !important;
+    }
+
+    /* Mobile card titles */
+    .text-2xl.font-medium.mb-3 {
+      font-size: 1.25rem !important;
+      margin-bottom: 0.75rem !important;
+      line-height: 1.3 !important;
+    }
+
+    /* Mobile card titles alternative */
+    .text-xl.font-medium,
+    .text-3xl.font-medium {
+      font-size: 1.25rem !important;
+      margin-bottom: 0.75rem !important;
+      line-height: 1.3 !important;
+    }
+
+    /* Mobile card text */
+    .text-gray-600.space-y-1.text-base {
+      font-size: 0.875rem !important;
+      line-height: 1.5 !important;
+    }
+
+    /* Mobile card numbers */
+    .absolute.-top-3.left-4.w-7.h-7,
+    .absolute.-top-3.left-4.w-6.h-6 {
+      width: 24px !important;
+      height: 24px !important;
+      top: -12px !important;
+      left: 12px !important;
+    }
+
+    /* Mobile card number text */
+    .text-sm.font-medium {
+      font-size: 0.75rem !important;
+    }
+
+    /* Mobile section spacing */
+    .py-20 {
+      padding-top: 2rem !important;
+      padding-bottom: 2rem !important;
+    }
+
+    /* Mobile grid layout */
+    .grid.md\:grid-cols-3 {
+      grid-template-columns: 1fr !important;
+    }
+
+    /* Mobile card shadows */
+    .hover\:shadow-lg {
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1) !important;
+    }
+
+    /* Remove hover scale effects on mobile */
+    .hover\:scale-105,
+    .hover\:scale-110,
+    .hover\:scale-125 {
+      transform: none !important;
+    }
+
+    /* Disable hover effects on mobile for better performance */
+    .hover\:shadow-lg:hover,
+    .hover\:shadow-xl:hover {
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1) !important;
+    }
+  }
 }
